@@ -23,6 +23,7 @@ function love.load()
     gStateMachine = StateMachine {
         ['title'] = function() return TitleScreenState() end,
     }
+    gStateMachine:change('title')
 
     love.keyboard.keysPressed = {}
 
@@ -46,4 +47,16 @@ function love.keyboard.wasPressed(key)
     else
         return false
     end
+end
+
+function love.update(dt)
+    gStateMachine:update(dt)
+
+    love.keyboard.keysPressed = {}
+end
+
+function love.draw()
+    push:start()
+
+    push:finish()
 end
