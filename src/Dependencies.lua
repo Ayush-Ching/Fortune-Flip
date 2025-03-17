@@ -1,3 +1,9 @@
 require 'src/constants'
 
-require 'StartState'
+push = require 'libs/push'
+
+Class = require 'libs/class'
+
+require 'src/StateMachine'
+
+require 'src/states/StartState'
