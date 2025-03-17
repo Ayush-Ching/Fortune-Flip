@@ -7,6 +7,15 @@ function love.load()
 
     love.window.setTitle('Fortune-Flip')
 
-    
+    gFonts = {
+        ['small'] = love.graphics.newFont('fonts/font.ttf', 8),
+        ['medium'] = love.graphics.newFont('fonts/font.ttf', 16),
+        ['large'] = love.graphics.newFont('fonts/font.ttf', 32),
+        ['huge'] = love.graphics.newFont('fonts/font.ttf', 64),
+    }
+
+    gStateMachine = StateMachine {
+        ['title'] : function() return TitleScreenState() end,
+    }
 
 end
