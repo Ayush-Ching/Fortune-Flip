@@ -7,6 +7,12 @@ function love.load()
 
     love.window.setTitle('Fortune-Flip')
 
+    push:setupScreen(VIRTUAL_WIDTH, VIRTUAL_HEIGHT, WINDOW_WIDTH, WINDOW_HEIGHT, {
+        vsync = true,
+        fullscreen = false,
+        resizable = true
+    })
+
     gFonts = {
         ['small'] = love.graphics.newFont('fonts/font.ttf', 8),
         ['medium'] = love.graphics.newFont('fonts/font.ttf', 16),
@@ -15,7 +21,13 @@ function love.load()
     }
 
     gStateMachine = StateMachine {
-        ['title'] : function() return TitleScreenState() end,
+        ['title'] = function() return TitleScreenState() end,
     }
 
+    love.keyboard.keysPressed = {}
+
+end
+
+function love.resize(w, h)
+    push:resize(w, h)
 end
