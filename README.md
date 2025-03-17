@@ -5,4 +5,4 @@ This is the submission of LOVE_Jam_2025 by Ayush-Ching
 class.lua was taken from : https://github.com/vrld/hump/blob/master/class.lua
 
 -------
-push.lua was taken from : https://github.com/Ulydev/push
+push.lua was taken from : https://github.com/Ulydev/push/blob/master/push.lua
