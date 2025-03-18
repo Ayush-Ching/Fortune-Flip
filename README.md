@@ -7,4 +7,5 @@ push.lua was taken from : https://github.com/Ulydev/push/blob/master/push.lua
 
 -------
 fonts : <br>
-https://www.dafont.com/gang-of-three.font
+https://www.dafont.com/gang-of-three.font<br>
+https://www.dafont.com/shazam.font?l[]=10&l[]=1
