@@ -73,5 +73,16 @@ function PlayState:render()
 end
 
 function PlayState:RenderScore(points, score)
-    
+    love.graphics.setFont(gFonts['go3v2_cards'])
+
+    love.graphics.setColor(1, 1, 1, 1)
+    love.graphics.rectangle('fill', 20, 60, 400, 210)
+
+    love.graphics.setColor(ROYAL_RED_transparent)
+    love.graphics.rectangle('fill', 30, 70, 380, 90)
+    love.graphics.rectangle('fill', 30, 170, 380, 90)
+
+    love.graphics.setColor(1, 1, 1, 1)
+    love.graphics.printf('Points : ' .. tostring(self.points), 30, 70, 380, 'center')
+    love.graphics.printf('Total Coins : ' .. tostring(self.score), 30, 170, 380, 'center')
 end
