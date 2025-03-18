@@ -16,6 +16,7 @@ function PlayState:enter(params)
     self.begin = true
     self.gameOver = false
     self.finish = false
+    self.victory = false
 end
 
 function PlayState:update(dt)
@@ -36,7 +37,7 @@ function PlayState:update(dt)
     end
 
     if self.gameOver then
-        if timer >= 1.5 then
+        if timer >= 1 then
             self.finish = true
             self.pause = false
 
@@ -48,15 +49,23 @@ function PlayState:update(dt)
         end
     end
 
+    if self.victory then
+        if timer >=1.5 then
+            self.pause = false
+        else
+            return
+        end
+    end
+
     if love.keyboard.wasPressed('right') then
         self.cards[self.highlightedCard].highlighted = false
-        self.highlightedCard = self.highlightedCard%5 == 0 and self.highlightedCard - 4 or self.highlightedCard + 1
+        self.highlightedCard = self.highlightedCard % 5 == 0 and self.highlightedCard - 4 or self.highlightedCard + 1
         self.cards[self.highlightedCard].highlighted = true
     end
 
     if love.keyboard.wasPressed('left') then
         self.cards[self.highlightedCard].highlighted = false
-        self.highlightedCard = self.highlightedCard%5 == 1 and self.highlightedCard + 4 or self.highlightedCard - 1
+        self.highlightedCard = self.highlightedCard % 5 == 1 and self.highlightedCard + 4 or self.highlightedCard - 1
         self.cards[self.highlightedCard].highlighted = true
     end
 
@@ -73,12 +82,23 @@ function PlayState:update(dt)
     end
 
     if love.keyboard.wasPressed('return') or love.keyboard.wasPressed('space') then
-        self.cards[self.highlightedCard].hidden = false
+        local card = self.cards[self.highlightedCard]
 
-        if self.cards[self.highlightedCard].value == 0 then
+        card.hidden = false
+
+        if card.value == 0 then
             self.points = 0
             self.pause = true
             self.gameOver = true
+        elseif self.points == 0 then
+            self.points = card.value
+        else
+            self.points = self.points * card.value
+        end
+
+        if self.score >= self.cards.totalValue then
+            self.victory = true
+            self.pause = true
         end
     end
 
@@ -107,7 +127,16 @@ function PlayState:render()
         love.graphics.printf('Game Over !', 0, VIRTUAL_HEIGHT/2 - 130, VIRTUAL_WIDTH, 'center')
         love.graphics.setFont(gFonts['droid-bold_large'])
         love.graphics.printf('You Earned ' .. tostring(self.score) .. ' coins', 0, VIRTUAL_HEIGHT/2 + 30, VIRTUAL_WIDTH, 'center')
+    end
 
+    if self.victory then
+        love.graphics.setColor(1, 1, 1, 1)
+        love.graphics.rectangle('fill' , 0, VIRTUAL_HEIGHT/2 - 150, 2 * VIRTUAL_WIDTH, 300)
+        love.graphics.setColor(DARK_BLUE)
+        love.graphics.setFont(gFonts['go3v2_huge'])
+        love.graphics.printf('You Won this Round !', 0, VIRTUAL_HEIGHT/2 - 130, VIRTUAL_WIDTH, 'center')
+        love.graphics.setFont(gFonts['droid-bold_large'])
+        love.graphics.printf('You have earned ' .. tostring(self.score) .. ' coins so far', 0, VIRTUAL_HEIGHT/2 + 30, VIRTUAL_WIDTH, 'center')
     end
 end
 

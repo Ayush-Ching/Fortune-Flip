@@ -71,5 +71,7 @@ function LevelMaker.createCards(level)
         bombs = 0
     end
 
+    cards.totalValue = math.pow(2, count[2]) * math.pow(3, count[3])
+
     return cards
 end
