@@ -52,6 +52,11 @@ function PlayState:update(dt)
     if self.victory then
         if timer >=1.5 then
             self.pause = false
+            gStateMachine:change('play', {
+                level = self.level + 1,
+                score = self.score + self.points
+            })
+            timer = 0
         else
             return
         end
@@ -96,7 +101,7 @@ function PlayState:update(dt)
             self.points = self.points * card.value
         end
 
-        if self.score >= self.cards.totalValue then
+        if self.points >= self.cards.totalValue then
             self.victory = true
             self.pause = true
         end
@@ -105,7 +110,7 @@ function PlayState:update(dt)
 end
 
 function PlayState:render()
-    for k, card in pairs(self.cards) do
+    for k, card in pairs(table.slice(self.cards, 1, 35, 1)) do
         card:render()
     end
 
@@ -136,7 +141,7 @@ function PlayState:render()
         love.graphics.setFont(gFonts['go3v2_huge'])
         love.graphics.printf('You Won this Round !', 0, VIRTUAL_HEIGHT/2 - 130, VIRTUAL_WIDTH, 'center')
         love.graphics.setFont(gFonts['droid-bold_large'])
-        love.graphics.printf('You have earned ' .. tostring(self.score) .. ' coins so far', 0, VIRTUAL_HEIGHT/2 + 30, VIRTUAL_WIDTH, 'center')
+        love.graphics.printf('You have earned ' .. tostring(self.score + self.points) .. ' coins so far', 0, VIRTUAL_HEIGHT/2 + 30, VIRTUAL_WIDTH, 'center')
     end
 end
 

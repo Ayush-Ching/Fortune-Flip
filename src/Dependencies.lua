@@ -4,6 +4,8 @@ push = require 'libs/push'
 
 Class = require 'libs/class'
 
+require 'src/Utils'
+
 require 'src/StateMachine'
 require 'src/Card'
 require 'src/GuideCard'
