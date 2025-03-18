@@ -4,7 +4,7 @@ function Card:init(x, y, value)
     self.x = x
     self.y = y
 
-    self.hidden = false
+    self.hidden = true
     self.value = value
 
     self.highlighted = false

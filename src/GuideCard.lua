@@ -8,6 +8,10 @@ function GuideCard:init(x, y, sum, bombs)
     self.bombs = bombs
 end
 
+function GuideCard:update(dt)
+
+end
+
 function GuideCard:render()
     love.graphics.setColor(DARK_BLUE)
     love.graphics.rectangle('fill', self.x + 5, self.y + 5, 90, 90)

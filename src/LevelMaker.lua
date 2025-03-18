@@ -14,7 +14,7 @@ function LevelMaker.createCards(level)
     local bombs = 0
     
     for i = 0, 24, 1 do
-        local value = math.random(1, highestCard)
+        local value = math.random(0, highestCard)
 
         if no0 and value == 0 then
             value = value + 1
@@ -43,8 +43,6 @@ function LevelMaker.createCards(level)
         if count[3] >= 3 then
             no3 = true
         end
-
-        cards[i+1].hidden = false
     end
 
     for i = 0, 4, 1 do
