@@ -59,9 +59,15 @@ function PlayState:render()
         card:render()
     end
 
+    PlayState:RenderScore(self.points, self.score)
+
     if self.begin then
         love.graphics.setColor(0, 0, 0, 1)
         love.graphics.setFont(gFonts['go3v2_giant'])
         love.graphics.printf('Round ' .. tostring(self.level), 0, VIRTUAL_HEIGHT/2 - 60, VIRTUAL_WIDTH, 'center')
     end
+end
+
+function PlayState:RenderScore(points, score)
+    
 end
