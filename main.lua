@@ -18,6 +18,8 @@ function love.load()
         ['medium'] = love.graphics.newFont('fonts/font.ttf', 16),
         ['large'] = love.graphics.newFont('fonts/font.ttf', 32),
         ['huge'] = love.graphics.newFont('fonts/font.ttf', 64),
+        ['traditional_huge'] = love.graphics.newFont('fonts/Traditional.ttf', 64),
+        ['gangsOfThree_huge'] = love.graphics.newFont('fonts/go3v2.ttf', 64),
     }
 
     gStateMachine = StateMachine {
@@ -53,11 +55,13 @@ function love.update(dt)
     gStateMachine:update(dt)
 
     love.keyboard.keysPressed = {}
-    love.graphics.setBackgroundColor(205/255, 7/255, 30/255, 1)
+    -- love.graphics.setBackgroundColor(205/255, 7/255, 30/255, 1)
 end
 
 function love.draw()
     push:start()
+
+    push:setBorderColor(205/255, 7/255, 30/255)
        
     gStateMachine:render()
 
