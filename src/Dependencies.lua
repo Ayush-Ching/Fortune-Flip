@@ -5,6 +5,8 @@ push = require 'libs/push'
 Class = require 'libs/class'
 
 require 'src/StateMachine'
+require 'src/Card'
+require 'src/LevelMaker'
 
 require 'src/states/BaseState'
 require 'src/states/TitleScreenState'
