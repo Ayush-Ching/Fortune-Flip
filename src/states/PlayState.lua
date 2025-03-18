@@ -9,6 +9,8 @@ function PlayState:init()
     self.card2.hidden = true
     self.card4.hidden = true
     self.card4.highlighted = true
+
+    self.guideCard = GuideCard(300, 100, 2, 3)
 end
 
 function PlayState:update(dt)
@@ -20,4 +22,5 @@ function PlayState:render()
     self.card2:render()
     self.card3:render()
     self.card4:render()
+    self.guideCard:render()
 end
