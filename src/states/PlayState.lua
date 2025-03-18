@@ -52,6 +52,10 @@ function PlayState:update(dt)
         self.cards[self.highlightedCard].highlighted = true
     end
 
+    if love.keyboard.wasPressed('return') or love.keyboard.wasPressed('space') then
+        self.cards[self.highlightedCard].hidden = false
+    end
+
 end
 
 function PlayState:render()
