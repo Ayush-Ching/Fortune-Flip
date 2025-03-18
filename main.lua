@@ -19,6 +19,9 @@ function love.load()
         ['go3v2_medium'] = love.graphics.newFont('fonts/go3v2.ttf', 69),
         ['go3v2_cards'] = love.graphics.newFont('fonts/go3v2.ttf', 80),
         ['go3v2_guide'] = love.graphics.newFont('fonts/go3v2.ttf', 35),
+
+        ['droid-bold_medium'] = love.graphics.newFont('fonts/DroidSerif-Bold.ttf', 50),
+        ['droid-bold_guide'] = love.graphics.newFont('fonts/DroidSerif-Bold.ttf', 35),
     }
 
     gStateMachine = StateMachine {
