@@ -16,12 +16,13 @@ function love.load()
     gFonts = {
         ['go3v2_giant'] = love.graphics.newFont('fonts/go3v2.ttf', 200),
         ['go3v2_huge'] = love.graphics.newFont('fonts/go3v2.ttf', 120),
+        ['go3v2_large'] = love.graphics.newFont('fonts/go3v2.ttf', 80),
         ['go3v2_medium'] = love.graphics.newFont('fonts/go3v2.ttf', 69),
-        ['go3v2_cards'] = love.graphics.newFont('fonts/go3v2.ttf', 80),
-        ['go3v2_guide'] = love.graphics.newFont('fonts/go3v2.ttf', 35),
+        ['go3v2_small'] = love.graphics.newFont('fonts/go3v2.ttf', 35),
 
+        ['droid-bold_large'] = love.graphics.newFont('fonts/DroidSerif-Bold.ttf', 80),
         ['droid-bold_medium'] = love.graphics.newFont('fonts/DroidSerif-Bold.ttf', 50),
-        ['droid-bold_guide'] = love.graphics.newFont('fonts/DroidSerif-Bold.ttf', 35),
+        ['droid-bold_small'] = love.graphics.newFont('fonts/DroidSerif-Bold.ttf', 35),
     }
 
     gStateMachine = StateMachine {

@@ -29,7 +29,7 @@ function Card:render()
         love.graphics.setColor(ROYAL_GREEN_transparent)
         love.graphics.rectangle('fill', self.x + 10, self.y + 10, 80, 80)
         love.graphics.setColor(ROYAL_YELLOW)
-        love.graphics.setFont(gFonts['go3v2_cards'])
+        love.graphics.setFont(gFonts['go3v2_large'])
         love.graphics.printf(tostring(self.value), self.x, self.y + 3, 100, 'center')
     end
 end

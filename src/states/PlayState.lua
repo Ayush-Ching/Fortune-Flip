@@ -12,20 +12,40 @@ function PlayState:enter(params)
     self.score = params.score
     self.points = 0
     
+    self.pause = true
     self.begin = true
+    self.gameOver = false
+    self.finish = false
 end
 
 function PlayState:update(dt)
-    if self.begin then
+    local points = 0
+
+    if self.pause then
         timer = timer + dt
     end
 
-    if timer >= 1.5 then
+    if self.begin and timer >= 1.5 then
+        self.pause = false
         self.begin = false
+        timer = 0
     end
 
     if self.begin then
         return
+    end
+
+    if self.gameOver then
+        if timer >= 1.5 then
+            self.finish = true
+            self.pause = false
+
+            if love.keyboard.wasPressed('return') then
+                gStateMachine:change('title')
+            end
+        else
+            return
+        end
     end
 
     if love.keyboard.wasPressed('right') then
@@ -54,6 +74,12 @@ function PlayState:update(dt)
 
     if love.keyboard.wasPressed('return') or love.keyboard.wasPressed('space') then
         self.cards[self.highlightedCard].hidden = false
+
+        if self.cards[self.highlightedCard].value == 0 then
+            self.points = 0
+            self.pause = true
+            self.gameOver = true
+        end
     end
 
 end
@@ -71,6 +97,17 @@ function PlayState:render()
         love.graphics.setColor(DARK_BLUE)
         love.graphics.setFont(gFonts['go3v2_giant'])
         love.graphics.printf('Round ' .. tostring(self.level), 0, VIRTUAL_HEIGHT/2 - 100, VIRTUAL_WIDTH, 'center')
+    end
+
+    if self.finish then
+        love.graphics.setColor(1, 1, 1, 1)
+        love.graphics.rectangle('fill' , 0, VIRTUAL_HEIGHT/2 - 150, 2 * VIRTUAL_WIDTH, 300)
+        love.graphics.setColor(DARK_BLUE)
+        love.graphics.setFont(gFonts['go3v2_huge'])
+        love.graphics.printf('Game Over !', 0, VIRTUAL_HEIGHT/2 - 130, VIRTUAL_WIDTH, 'center')
+        love.graphics.setFont(gFonts['droid-bold_large'])
+        love.graphics.printf('You Earned ' .. tostring(self.score) .. ' coins', 0, VIRTUAL_HEIGHT/2 + 30, VIRTUAL_WIDTH, 'center')
+
     end
 end
 
