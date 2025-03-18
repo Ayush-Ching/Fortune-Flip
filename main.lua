@@ -14,10 +14,6 @@ function love.load()
     })
 
     gFonts = {
-        ['small'] = love.graphics.newFont('fonts/font.ttf', 8),
-        ['medium'] = love.graphics.newFont('fonts/font.ttf', 16),
-        ['large'] = love.graphics.newFont('fonts/font.ttf', 32),
-        ['huge'] = love.graphics.newFont('fonts/font.ttf', 64),
         ['gangsOfThree_huge'] = love.graphics.newFont('fonts/go3v2.ttf', 100),
     }
 
