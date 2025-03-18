@@ -1,6 +1,6 @@
 LevelMaker = Class{}
 
-function LevelMaker.createMap(level)
+function LevelMaker.createCards(level)
     local cards = {}
     local guideCards = {}
     local highestCard = level<=3 and 2 or 3
@@ -8,13 +8,10 @@ function LevelMaker.createMap(level)
     local no2 = false
     local no3 = false
 
-    count = {
-        ['0'] = 0,
-        ['1'] = 0,
-        ['2'] = 0,
-        ['3'] = 0
-    }
+    local count = { 0, 0, 0, 0 }
 
+    local sum = 0
+    local bombs = 0
     
     for i = 0, 24, 1 do
         local value = math.random(1, highestCard)
@@ -31,26 +28,50 @@ function LevelMaker.createMap(level)
             value = value - 2
         end
 
-        local index = tostring(value)
-        cards[i] = Card((i%5)*100 + 340, math.floor(i/5)*100 + 60, value)
+        local index = value == 0 and 4 or value
+        cards[i+1] = Card((i%5)*100 + 340, math.floor(i/5)*100 + 60, value)
         count[index] = count[index] + 1
 
-        if count['0'] > 8 then
+        if count[4] >= 7 then
             no0 = true
         end
 
-        if count['2'] > 7 then
+        if count[2] >= 5 then
             no2 = true
         end
 
-        if count['3'] > 5 then
+        if count[3] >= 3 then
             no3 = true
         end
 
-        cards[i].hidden = false
+        cards[i+1].hidden = false
     end
 
-    for i = 1, 5, 1 do
-        
+    for i = 0, 4, 1 do
+        for j = i*5, (i*5)+4, 1 do
+            if cards[j+1].value == 0 then
+                bombs = bombs + 1
+            else
+                sum = sum + cards[j+1].value
+            end
+        end
+        cards[26+i] = GuideCard(842, i*100 + 60, sum, bombs)
+        sum = 0
+        bombs = 0
     end
+
+    for i = 0, 4, 1 do
+        for j = i, i+20, 5 do
+            if cards[j+1].value == 0 then
+                bombs = bombs + 1
+            else
+                sum = sum + cards[j+1].value
+            end
+        end
+        cards[31+i] = GuideCard(i*100 + 340, 560, sum, bombs)
+        sum = 0
+        bombs = 0
+    end
+
+    return cards
 end
