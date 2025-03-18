@@ -14,6 +14,10 @@ function TitleScreenState:update(dt)
     if love.keyboard.wasPressed('down') then
         highlighted = math.min(4, highlighted + 1)
     end
+
+    if love.keyboard.wasPressed('return') and highlighted == 1 then
+        gStateMachine:change('play')
+    end
 end
 
 function TitleScreenState:render()
@@ -23,13 +27,13 @@ function TitleScreenState:render()
 
     love.graphics.setFont(gFonts['go3v2_medium'])
 
-    renderOption(1, 'PLAY', VIRTUAL_HEIGHT/3 + 60)
-    renderOption(2, 'INSTRUCTIONS', VIRTUAL_HEIGHT/3 + 140)
-    renderOption(3, 'HIGH SCORES', VIRTUAL_HEIGHT/3 + 220)
-    renderOption(4, 'CREDITS', VIRTUAL_HEIGHT/3 + 300)
+    TitleScreenState:renderOption(1, 'PLAY', VIRTUAL_HEIGHT/3 + 60)
+    TitleScreenState:renderOption(2, 'INSTRUCTIONS', VIRTUAL_HEIGHT/3 + 140)
+    TitleScreenState:renderOption(3, 'HIGH SCORES', VIRTUAL_HEIGHT/3 + 220)
+    TitleScreenState:renderOption(4, 'CREDITS', VIRTUAL_HEIGHT/3 + 300)
 end
 
-function renderOption(value, text, y)
+function TitleScreenState:renderOption(value, text, y)
     love.graphics.setColor(205/255, 7/255, 30/255, 0.69)
     
     if  highlighted == value then
