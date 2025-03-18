@@ -52,13 +52,13 @@ function love.update(dt)
     gStateMachine:update(dt)
 
     love.keyboard.keysPressed = {}
-    -- love.graphics.setBackgroundColor(205/255, 7/255, 30/255, 1)
+    -- love.graphics.setBackgroundColor(ROYAL_RED)
 end
 
 function love.draw()
     push:start()
 
-    push:setBorderColor(205/255, 7/255, 30/255)
+    push:setBorderColor(ROYAL_RED)
        
     gStateMachine:render()
 

@@ -13,5 +13,5 @@ function Card:update(dt)
 end
 
 function Card:render()
-    love.graphics.color = 
+    love.graphics.setColor
 end

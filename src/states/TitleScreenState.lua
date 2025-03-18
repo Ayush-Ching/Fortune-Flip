@@ -15,13 +15,13 @@ function TitleScreenState:update(dt)
         highlighted = math.min(4, highlighted + 1)
     end
 
-    if love.keyboard.wasPressed('return') and highlighted == 1 then
+    if (love.keyboard.wasPressed('return') or love.keyboard.wasPressed('space')) and highlighted == 1 then
         gStateMachine:change('play')
     end
 end
 
 function TitleScreenState:render()
-    love.graphics.setColor(250/255, 218/255, 94/255, 1)
+    love.graphics.setColor(ROYAL_YELLOW, 1)
     love.graphics.setFont(gFonts['go3v2_huge'])
     love.graphics.printf('Fortune-Flip', 0, VIRTUAL_HEIGHT/4 - 60, VIRTUAL_WIDTH, 'center')
 
@@ -34,12 +34,12 @@ function TitleScreenState:render()
 end
 
 function TitleScreenState:renderOption(value, text, y)
-    love.graphics.setColor(205/255, 7/255, 30/255, 0.69)
+    love.graphics.setColor(ROYAL_RED_transparent)
     
     if  highlighted == value then
-        love.graphics.setColor(250/255, 218/255, 94/255, 1)
+        love.graphics.setColor(ROYAL_YELLOW)
     end
     love.graphics.printf(text, 0, y, VIRTUAL_WIDTH, 'center')
     
-    love.graphics.setColor(205/255, 7/255, 30/255, 0.69)
+    love.graphics.setColor(ROYAL_RED_transparent)
 end
