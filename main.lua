@@ -15,6 +15,7 @@ function love.load()
 
     gFonts = {
         ['gangsOfThree_huge'] = love.graphics.newFont('fonts/go3v2.ttf', 100),
+        ['shazam_medium'] = love.graphics.newFont('fonts/Shazam.ttf', 50),
     }
 
     gStateMachine = StateMachine {
