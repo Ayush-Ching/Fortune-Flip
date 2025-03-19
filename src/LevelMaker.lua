@@ -72,7 +72,7 @@ function LevelMaker.createCards(level)
         end
 
         local index = value == 0 and 4 or value
-        cards[i+1] = Card((i%5)*100 + 640, math.floor(i/5)*100 + 60, value)
+        cards[i+1] = Card((i%5)*100 + 640, math.floor(i/5)*100 + 100, value)
         count[index] = count[index] + 1
 
         if count[4] >= max0 then
@@ -96,7 +96,7 @@ function LevelMaker.createCards(level)
                 sum = sum + cards[j+1].value
             end
         end
-        cards[26+i] = GuideCard(1142, i*100 + 60, sum, bombs)
+        cards[26+i] = GuideCard(1142, i*100 + 100, sum, bombs)
         sum = 0
         bombs = 0
     end
@@ -109,7 +109,7 @@ function LevelMaker.createCards(level)
                 sum = sum + cards[j+1].value
             end
         end
-        cards[31+i] = GuideCard(i*100 + 640, 560, sum, bombs)
+        cards[31+i] = GuideCard(i*100 + 640, 600, sum, bombs)
         sum = 0
         bombs = 0
     end

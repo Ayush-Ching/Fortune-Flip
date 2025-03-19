@@ -122,7 +122,7 @@ function PlayState:render()
         card:render()
     end
 
-    PlayState:RenderScore(self.points, self.score)
+    PlayState:RenderUI(self.points, self.score, self.level)
 
     if self.begin then
         love.graphics.setColor(1, 1, 1, 1)
@@ -153,18 +153,22 @@ function PlayState:render()
     end
 end
 
-function PlayState:RenderScore(points, score)
+function PlayState:RenderUI(points, score, level)
     love.graphics.setFont(gFonts['droid-bold_medium'])
 
     love.graphics.setColor(1, 1, 1, 1)
-    love.graphics.rectangle('fill', 20, 60, 600, 210)
+    love.graphics.rectangle('fill', 20, 100, 600, 210)
 
     love.graphics.setColor(ROYAL_RED_transparent)
-    love.graphics.rectangle('fill', 30, 70, 580, 90)
-    love.graphics.rectangle('fill', 30, 170, 580, 90)
+    love.graphics.rectangle('fill', 30, 110, 580, 90)
+    love.graphics.rectangle('fill', 30, 210, 580, 90)
 
     love.graphics.setColor(1, 1, 1, 1)
-    love.graphics.printf('Points : ' .. tostring(points), 30, 85, 580, 'center')
-    love.graphics.printf('Total Coins : ' .. tostring(score), 30, 185, 580, 'center')
+    love.graphics.printf('Points : ' .. tostring(points), 30, 125, 580, 'center')
+    love.graphics.printf('Total Coins : ' .. tostring(score), 30, 225, 580, 'center')
+
+    love.graphics.setColor(ROYAL_YELLOW)
+    love.graphics.setFont(gFonts['droid-bold_large'])
+    love.graphics.printf('Round ' .. tostring(level), 0, 10, VIRTUAL_WIDTH, 'center')
 
 end
