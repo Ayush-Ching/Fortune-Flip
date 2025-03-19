@@ -142,7 +142,7 @@ function PlayState:render()
         love.graphics.setFont(gFonts['go3v2_large'])
         love.graphics.printf('Round Won !', 20, 350, 600, 'center')
         love.graphics.setFont(gFonts['droid-bold_medium'])
-        love.graphics.printf('You have earned ' .. tostring(self.score + self.points) .. ' coins so far', 20, 450, 600, 'center')
+        love.graphics.printf('You have earned ' .. tostring(self.score) .. ' coins so far', 20, 450, 600, 'center')
         love.graphics.setFont(gFonts['droid-bold_small'])
         love.graphics.printf('Press Enter to go to Next Round', 20, 610, 600, 'center')
     end
