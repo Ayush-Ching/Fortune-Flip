@@ -37,7 +37,11 @@ function PlayState:update(dt)
     end
 
     if self.gameOver then
-        if timer >= 1 then
+        for k, card in pairs(table.slice(self.cards, 1, 35, 1)) do
+            card.hidden = false
+        end
+
+        if timer >= 2 then
             self.finish = true
             self.pause = false
 
@@ -50,6 +54,10 @@ function PlayState:update(dt)
     end
 
     if self.victory then
+        for k, card in pairs(table.slice(self.cards, 1, 35, 1)) do
+            card.hidden = false
+        end
+
         if timer >=1.5 then
             self.pause = false
             gStateMachine:change('play', {
