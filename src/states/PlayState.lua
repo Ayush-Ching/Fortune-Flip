@@ -15,7 +15,6 @@ function PlayState:enter(params)
     self.pause = true
     self.begin = true
     self.gameOver = false
-    self.finish = false
     self.victory = false
 end
 
@@ -26,7 +25,7 @@ function PlayState:update(dt)
         timer = timer + dt
     end
 
-    if self.begin and timer >= 1.5 then
+    if self.begin and timer >= 1 then
         self.pause = false
         self.begin = false
         timer = 0
@@ -41,13 +40,8 @@ function PlayState:update(dt)
             card.hidden = false
         end
 
-        if timer >= 2 then
-            self.finish = true
-            self.pause = false
-
-            if love.keyboard.wasPressed('return') then
-                gStateMachine:change('title')
-            end
+        if love.keyboard.wasPressed('return') then
+            gStateMachine:change('title')
         else
             return
         end
@@ -58,13 +52,11 @@ function PlayState:update(dt)
             card.hidden = false
         end
 
-        if timer >=1.5 then
-            self.pause = false
+        if love.keyboard.wasPressed('return') then
             gStateMachine:change('play', {
                 level = self.level + 1,
                 score = self.score + self.points
             })
-            timer = 0
         else
             return
         end
@@ -101,7 +93,6 @@ function PlayState:update(dt)
 
         if card.value == 0 then
             self.points = 0
-            self.pause = true
             self.gameOver = true
         elseif self.points == 0 then
             self.points = card.value
@@ -111,7 +102,6 @@ function PlayState:update(dt)
 
         if self.points >= self.cards.totalValue then
             self.victory = true
-            self.pause = true
         end
     end
 
@@ -132,24 +122,28 @@ function PlayState:render()
         love.graphics.printf('Round ' .. tostring(self.level), 0, VIRTUAL_HEIGHT/2 - 100, VIRTUAL_WIDTH, 'center')
     end
 
-    if self.finish then
+    if self.gameOver then
         love.graphics.setColor(1, 1, 1, 1)
-        love.graphics.rectangle('fill' , 0, VIRTUAL_HEIGHT/2 - 150, 2 * VIRTUAL_WIDTH, 300)
+        love.graphics.rectangle('fill' , 20, 330, 600, 365)
         love.graphics.setColor(DARK_BLUE)
-        love.graphics.setFont(gFonts['go3v2_huge'])
-        love.graphics.printf('Game Over !', 0, VIRTUAL_HEIGHT/2 - 130, VIRTUAL_WIDTH, 'center')
-        love.graphics.setFont(gFonts['droid-bold_large'])
-        love.graphics.printf('You Earned ' .. tostring(self.score) .. ' coins', 0, VIRTUAL_HEIGHT/2 + 30, VIRTUAL_WIDTH, 'center')
+        love.graphics.setFont(gFonts['go3v2_large'])
+        love.graphics.printf('Game Over !', 20, 350, 600, 'center')
+        love.graphics.setFont(gFonts['droid-bold_medium'])
+        love.graphics.printf('You Earned ' .. tostring(self.score) .. ' coins', 20, 450, 600, 'center')
+        love.graphics.setFont(gFonts['droid-bold_small'])
+        love.graphics.printf('Press Enter to go to Title Screen', 20, 610, 600, 'center')
     end
 
     if self.victory then
         love.graphics.setColor(1, 1, 1, 1)
-        love.graphics.rectangle('fill' , 0, VIRTUAL_HEIGHT/2 - 150, 2 * VIRTUAL_WIDTH, 300)
+        love.graphics.rectangle('fill' , 20, 330, 600, 365)
         love.graphics.setColor(DARK_BLUE)
-        love.graphics.setFont(gFonts['go3v2_huge'])
-        love.graphics.printf('You Won this Round !', 0, VIRTUAL_HEIGHT/2 - 130, VIRTUAL_WIDTH, 'center')
-        love.graphics.setFont(gFonts['droid-bold_large'])
-        love.graphics.printf('You have earned ' .. tostring(self.score + self.points) .. ' coins so far', 0, VIRTUAL_HEIGHT/2 + 30, VIRTUAL_WIDTH, 'center')
+        love.graphics.setFont(gFonts['go3v2_large'])
+        love.graphics.printf('Round Won !', 20, 350, 600, 'center')
+        love.graphics.setFont(gFonts['droid-bold_medium'])
+        love.graphics.printf('Your Total Coins so far : ' .. tostring(self.score + self.points) .. ' coins', 20, 450, 600, 'center')
+        love.graphics.setFont(gFonts['droid-bold_small'])
+        love.graphics.printf('Press Enter to go to Next Level', 20, 610, 600, 'center')
     end
 end
 
