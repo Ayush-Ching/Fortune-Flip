@@ -55,7 +55,7 @@ function PlayState:update(dt)
         if love.keyboard.wasPressed('return') then
             gStateMachine:change('play', {
                 level = self.level + 1,
-                score = self.score + self.points
+                score = self.score
             })
         else
             return
@@ -101,6 +101,7 @@ function PlayState:update(dt)
         end
 
         if self.points >= self.cards.totalValue then
+            self.score = self.score + self.points
             self.victory = true
         end
     end
@@ -141,9 +142,9 @@ function PlayState:render()
         love.graphics.setFont(gFonts['go3v2_large'])
         love.graphics.printf('Round Won !', 20, 350, 600, 'center')
         love.graphics.setFont(gFonts['droid-bold_medium'])
-        love.graphics.printf('Your Total Coins so far : ' .. tostring(self.score + self.points) .. ' coins', 20, 450, 600, 'center')
+        love.graphics.printf('You have earned ' .. tostring(self.score + self.points) .. ' coins so far', 20, 450, 600, 'center')
         love.graphics.setFont(gFonts['droid-bold_small'])
-        love.graphics.printf('Press Enter to go to Next Level', 20, 610, 600, 'center')
+        love.graphics.printf('Press Enter to go to Next Round', 20, 610, 600, 'center')
     end
 end
 
