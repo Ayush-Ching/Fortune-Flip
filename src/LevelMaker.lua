@@ -8,6 +8,49 @@ function LevelMaker.createCards(level)
     local no2 = false
     local no3 = false
 
+    local max0 = 0
+    local max2 = 0
+    local max3 = 0
+
+    if level == 1 then
+        max0 = 5
+        max2 = 5
+    end
+
+    if level == 2 then
+        max0 = 6
+        max2 = 7
+    end
+
+    if level == 3 then
+        max0 = 7
+        max2 = 8
+    end
+
+    if level == 4 then
+        max0 = 5
+        max2 = 5
+        max3 = 3
+    end
+
+    if level == 5 then
+        max0 = 5
+        max2 = 6
+        max3 = 4
+    end
+
+    if level == 6 then
+        max0 = 6
+        max2 = 6
+        max3 = 5
+    end
+
+    if level >= 7 then
+        max0 = 7
+        max2 = 7
+        max3 = 6
+    end
+
     local count = { 0, 0, 0, 0 }
 
     local sum = 0
@@ -32,15 +75,15 @@ function LevelMaker.createCards(level)
         cards[i+1] = Card((i%5)*100 + 640, math.floor(i/5)*100 + 60, value)
         count[index] = count[index] + 1
 
-        if count[4] >= 7 then
+        if count[4] >= max0 then
             no0 = true
         end
 
-        if count[2] >= 5 then
+        if count[2] >= max2 then
             no2 = true
         end
 
-        if count[3] >= 3 then
+        if count[3] >= max3 then
             no3 = true
         end
     end
