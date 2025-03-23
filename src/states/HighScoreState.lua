@@ -5,6 +5,8 @@ function HighScoreState:enter(params)
 end
 
 function HighScoreState:update(dt)
+    love.graphics.draw(love.graphics.newImage('sprites/background.png'))
+
     if love.keyboard.wasPressed('return') then
         gStateMachine:change('title')
     end
