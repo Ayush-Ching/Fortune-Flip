@@ -67,7 +67,7 @@ function PlayState:update(dt)
             wrotehighScore = true
         end
 
-        if love.keyboard.wasPressed('return') then
+        if love.keyboard.wasPressed('return') or love.keyboard.wasPressed('kpenter') then
             gStateMachine:change('title')
         else
             return
@@ -79,7 +79,7 @@ function PlayState:update(dt)
             card.hidden = false
         end
 
-        if love.keyboard.wasPressed('return') then
+        if love.keyboard.wasPressed('return') or love.keyboard.wasPressed('kpenter') then
             gStateMachine:change('play', {
                 level = self.level + 1,
                 score = self.score,
@@ -113,7 +113,7 @@ function PlayState:update(dt)
         self.cards[self.highlightedCard].highlighted = true
     end
 
-    if love.keyboard.wasPressed('return') or love.keyboard.wasPressed('space') then
+    if love.keyboard.wasPressed('return') or love.keyboard.wasPressed('space') or love.keyboard.wasPressed('kpenter') then
         local card = self.cards[self.highlightedCard]
 
         card.hidden = false
