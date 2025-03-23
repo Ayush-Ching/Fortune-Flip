@@ -25,6 +25,7 @@ function love.load()
         ['droid-bold_medium'] = love.graphics.newFont('fonts/DroidSerif-Bold.ttf', 50),
         ['droid-bold_med-smol'] = love.graphics.newFont('fonts/DroidSerif-Bold.ttf', 45),
         ['droid-bold_small'] = love.graphics.newFont('fonts/DroidSerif-Bold.ttf', 35),
+        ['droid-bold_smol'] = love.graphics.newFont('fonts/DroidSerif-Bold.ttf', 20),
     }
 
     gStateMachine = StateMachine {
