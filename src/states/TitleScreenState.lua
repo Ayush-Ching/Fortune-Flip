@@ -15,24 +15,24 @@ function TitleScreenState:update(dt)
         highlighted = math.min(4, highlighted + 1)
     end
 
-    if love.keyboard.wasPressed('return') and highlighted == 1 then
+    if (love.keyboard.wasPressed('return') or love.keyboard.wasPressed('kpenter')) and highlighted == 1 then
         gStateMachine:change('play', {
             level = 1,
             score = 0,
         })
     end
 
-    if love.keyboard.wasPressed('return') and highlighted == 2 then
+    if (love.keyboard.wasPressed('return') or love.keyboard.wasPressed('kpenter')) and highlighted == 2 then
         gStateMachine:change('instructions')
     end
 
-    if love.keyboard.wasPressed('return') and highlighted == 3 then
+    if (love.keyboard.wasPressed('return') or love.keyboard.wasPressed('kpenter')) and highlighted == 3 then
         gStateMachine:change('high-score', {
             highscores = getHighScores()
         })
     end
 
-    if love.keyboard.wasPressed('return') and highlighted == 4 then
+    if (love.keyboard.wasPressed('return') or love.keyboard.wasPressed('kpenter')) and highlighted == 4 then
         gStateMachine:change('credits')
     end
 end
