@@ -14,7 +14,7 @@ function CreditState:render()
     love.graphics.printf('Credits', 0, 50, VIRTUAL_WIDTH, 'center')
     
     love.graphics.setColor(1, 1, 1, 1)
-    love.graphics.setFont(gFonts['go3v2_med-smol'])
+    love.graphics.setFont(gFonts['droid-bold_medium'])
     
     CreditState:renderNames('Ayush Singh', 'The Programmer', 150)
     CreditState:renderNames('Agrima Verma', 'Background Artist', 200)
