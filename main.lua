@@ -31,6 +31,8 @@ function love.load()
     gTextures = {
         ['background'] = love.graphics.newImage('sprites/background.png'),
         ['blue-card'] = love.graphics.newImage('sprites/blue_card.png'),
+        ['green-card'] = love.graphics.newImage('sprites/green_card.png'),
+        ['red-card'] = love.graphics.newImage('sprites/red_card.png'),
     }
 
     gStateMachine = StateMachine {

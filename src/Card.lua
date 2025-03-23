@@ -29,29 +29,32 @@ function Card:render()
     end
 
     if self.hidden then
-        love.graphics.setColor(ROYAL_BLUE)
-        love.graphics.rectangle('fill', self.x + 10, self.y + 10, 80, 80)
+        love.graphics.draw(gTextures['blue-card'], self.x + 10, self.y + 10)
         love.graphics.setColor(ROYAL_YELLOW)
         love.graphics.setFont(gFonts['droid-bold_small'])
 
         if self.zero then
-            love.graphics.printf('0', self.x + 12, self.y + 6, 50, 'left')
+            love.graphics.printf('0', self.x + 21, self.y + 10, 50, 'left')
         end
 
         if self.one then
-            love.graphics.printf('1', self.x + 67, self.y + 6, 50, 'left')
+            love.graphics.printf('1', self.x + 59, self.y + 10, 50, 'left')
         end
 
         if self.two then
-            love.graphics.printf('2', self.x + 12, self.y + 54, 50, 'left')
+            love.graphics.printf('2', self.x + 21, self.y + 48, 50, 'left')
         end
 
         if self.three then
-            love.graphics.printf('3', self.x + 67, self.y + 54, 50, 'left')
+            love.graphics.printf('3', self.x + 59, self.y + 48, 50, 'left')
         end
     else
-        love.graphics.setColor(ROYAL_GREEN_transparent)
-        love.graphics.rectangle('fill', self.x + 10, self.y + 10, 80, 80)
+        if(self.value == 0) then
+            love.graphics.draw(gTextures['red-card'], self.x + 10, self.y + 10)
+        else
+            love.graphics.draw(gTextures['green-card'], self.x + 10, self.y + 10)
+        end
+        
         love.graphics.setColor(ROYAL_YELLOW)
         love.graphics.setFont(gFonts['go3v2_large'])
         love.graphics.printf(tostring(self.value), self.x, self.y + 3, 100, 'center')
