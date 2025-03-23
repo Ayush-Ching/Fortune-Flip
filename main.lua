@@ -67,7 +67,9 @@ end
 function love.draw()
     push:start()
 
-    push:setBorderColor(ROYAL_RED)
+    -- push:setBorderColor(ROYAL_RED)
+
+    love.graphics.draw(love.graphics.newImage('sprites/background.png'))
        
     gStateMachine:render()
 
