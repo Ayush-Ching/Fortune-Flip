@@ -5,14 +5,14 @@ function HighScoreState:enter(params)
 end
 
 function HighScoreState:update(dt)
-    love.graphics.draw(love.graphics.newImage('sprites/background.png'))
-
     if love.keyboard.wasPressed('return') then
         gStateMachine:change('title')
     end
 end
 
 function HighScoreState:render()
+    love.graphics.draw(love.graphics.newImage('sprites/background.png'))
+
     love.graphics.setColor(ROYAL_YELLOW)
     love.graphics.setFont(gFonts['go3v2_large'])
     love.graphics.printf('HIGH SCORES', 0, 50, VIRTUAL_WIDTH, 'center')
