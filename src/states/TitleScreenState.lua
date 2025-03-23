@@ -19,6 +19,7 @@ function TitleScreenState:update(dt)
         gStateMachine:change('play', {
             level = 1,
             score = 0,
+            health = 3
         })
     end
 

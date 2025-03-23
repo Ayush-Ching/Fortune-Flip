@@ -11,6 +11,8 @@ function PlayState:enter(params)
     
     self.score = params.score
     self.points = 0
+
+    self.health = params.health
     
     self.highScores = getHighScores()
     self.newHighScore = false
@@ -83,6 +85,7 @@ function PlayState:update(dt)
             gStateMachine:change('play', {
                 level = self.level + 1,
                 score = self.score,
+                health = self.health
             })
         else
             return
@@ -120,7 +123,10 @@ function PlayState:update(dt)
 
         if card.value == 0 then
             self.points = 0
-            self.gameOver = true
+            self.health = self.health - 1
+            if self.health == 0 then
+                self.gameOver = true
+            end
         elseif self.points == 0 then
             self.points = card.value
         else
@@ -158,7 +164,7 @@ function PlayState:render()
         card:render()
     end
 
-    PlayState:RenderUI(self.points, self.score, self.level)
+    PlayState:RenderUI(self.points, self.score, self.level, self.health)
 
     love.graphics.setColor(0.8, 1, 1, 1)
     love.graphics.rectangle('fill' , 20, 330, 600, 310)
@@ -201,7 +207,7 @@ function PlayState:render()
     end
 end
 
-function PlayState:RenderUI(points, score, level)
+function PlayState:RenderUI(points, score, level, health)
     love.graphics.setFont(gFonts['droid-bold_medium'])
 
     love.graphics.setColor(1, 1, 1, 1)
@@ -218,4 +224,12 @@ function PlayState:RenderUI(points, score, level)
     love.graphics.setColor(ROYAL_YELLOW)
     love.graphics.setFont(gFonts['droid-bold_large'])
     love.graphics.printf('Round ' .. tostring(level), 0, 10, VIRTUAL_WIDTH, 'center')
+
+    for i = 1, 3, 1 do
+        love.graphics.draw(gTextures['heart-empty'], VIRTUAL_WIDTH - (i*70) - 20, 20)
+    end
+
+    for i = 1, health, 1 do
+        love.graphics.draw(gTextures['heart-filled'], VIRTUAL_WIDTH - (i*70) - 20, 20)
+    end
 end
