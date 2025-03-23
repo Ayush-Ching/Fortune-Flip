@@ -169,7 +169,7 @@ function PlayState:render()
     love.graphics.printf('Press 0 to mark a card as 0\nPress 1 to mark a card as 1\nPress 2 to mark a card as 2\nPress 3 to mark a card as 3', 20, 450, 600, 'center')
 
     if self.begin then
-        love.graphics.setColor(1, 1, 1, 1)
+        love.graphics.setColor(0.8, 1, 0.8, 1)
         love.graphics.rectangle('fill' , 0, VIRTUAL_HEIGHT/2 - 150, 2 * VIRTUAL_WIDTH, 300)
         love.graphics.setColor(DARK_BLUE)
         love.graphics.setFont(gFonts['go3v2_giant'])
@@ -177,7 +177,7 @@ function PlayState:render()
     end
 
     if self.gameOver then
-        love.graphics.setColor(1, 1, 1, 1)
+        love.graphics.setColor(1, 0.8, 0.8, 1)
         love.graphics.rectangle('fill' , 20, 330, 600, 365)
         love.graphics.setColor(DARK_BLUE)
         love.graphics.setFont(gFonts['go3v2_large'])
@@ -189,7 +189,7 @@ function PlayState:render()
     end
 
     if self.victory then
-        love.graphics.setColor(1, 1, 1, 1)
+        love.graphics.setColor(0.8, 0.8, 1, 1)
         love.graphics.rectangle('fill' , 20, 330, 600, 365)
         love.graphics.setColor(DARK_BLUE)
         love.graphics.setFont(gFonts['go3v2_large'])
