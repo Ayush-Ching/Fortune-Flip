@@ -30,6 +30,8 @@ function love.load()
         ['title'] = function() return TitleScreenState() end,
         ['play'] = function() return PlayState() end,
         ['high-score'] = function() return HighScoreState() end,
+        ['instructions'] = function() return InstructionState() end,
+        ['credits'] = function() return CreditState() end,
     }
     gStateMachine:change('title')
 
