@@ -21,7 +21,9 @@ function HighScoreState:render()
     love.graphics.setFont(gFonts['go3v2_med-smol'])
 
     for k, score in pairs(self.highscores) do
-        love.graphics.printf(tostring(k) .. '. ', 0, k * 50 + 100, VIRTUAL_WIDTH/2, 'right')
-        love.graphics.printf(' ' .. tostring(score), VIRTUAL_WIDTH/2, k * 50 + 100, VIRTUAL_WIDTH/2, 'left')
+        love.graphics.printf(tostring(k) .. '. ', 0, k * 50 + 90, VIRTUAL_WIDTH/2, 'right')
+        love.graphics.printf(' ' .. tostring(score), VIRTUAL_WIDTH/2, k * 50 + 90, VIRTUAL_WIDTH/2, 'left')
     end
+
+    love.graphics.printf('Press Enter to go back', 0, 650, VIRTUAL_WIDTH, 'center')
 end
