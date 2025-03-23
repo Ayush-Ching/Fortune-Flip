@@ -13,4 +13,5 @@ require 'src/LevelMaker'
 
 require 'src/states/BaseState'
 require 'src/states/TitleScreenState'
+require 'src/states/HighScoreState'
 require 'src/states/PlayState'
