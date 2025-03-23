@@ -8,6 +8,11 @@ function Card:init(x, y, value)
     self.value = value
 
     self.highlighted = false
+
+    self.zero = false
+    self.one = false
+    self.two = false
+    self.three = false
 end
 
 function Card:update(dt)

@@ -133,6 +133,22 @@ function PlayState:update(dt)
         end
     end
 
+    if love.keyboard.wasPressed('0') or love.keyboard.wasPressed('kp0') then
+        self.cards[self.highlightedCard].zero = not self.cards[self.highlightedCard].zero
+    end
+
+    if love.keyboard.wasPressed('1') or love.keyboard.wasPressed('kp1') then
+        self.cards[self.highlightedCard].one = not self.cards[self.highlightedCard].one
+    end
+
+    if love.keyboard.wasPressed('2') or love.keyboard.wasPressed('kp2') then
+        self.cards[self.highlightedCard].two = not self.cards[self.highlightedCard].two
+    end
+
+    if love.keyboard.wasPressed('3') or love.keyboard.wasPressed('kp3') then
+        self.cards[self.highlightedCard].three = not self.cards[self.highlightedCard].three
+    end
+
 end
 
 function PlayState:render()
