@@ -89,25 +89,25 @@ function PlayState:update(dt)
         end
     end
 
-    if love.keyboard.wasPressed('right') then
+    if love.keyboard.wasPressed('right') or love.keyboard.wasPressed('d') then
         self.cards[self.highlightedCard].highlighted = false
         self.highlightedCard = self.highlightedCard % 5 == 0 and self.highlightedCard - 4 or self.highlightedCard + 1
         self.cards[self.highlightedCard].highlighted = true
     end
 
-    if love.keyboard.wasPressed('left') then
+    if love.keyboard.wasPressed('left') or love.keyboard.wasPressed('a') then
         self.cards[self.highlightedCard].highlighted = false
         self.highlightedCard = self.highlightedCard % 5 == 1 and self.highlightedCard + 4 or self.highlightedCard - 1
         self.cards[self.highlightedCard].highlighted = true
     end
 
-    if love.keyboard.wasPressed('up') then
+    if love.keyboard.wasPressed('up') or love.keyboard.wasPressed('w') then
         self.cards[self.highlightedCard].highlighted = false
         self.highlightedCard = self.highlightedCard <= 5 and self.highlightedCard + 20 or self.highlightedCard - 5
         self.cards[self.highlightedCard].highlighted = true
     end
 
-    if love.keyboard.wasPressed('down') then
+    if love.keyboard.wasPressed('down') or love.keyboard.wasPressed('s') then
         self.cards[self.highlightedCard].highlighted = false
         self.highlightedCard = self.highlightedCard >= 21 and self.highlightedCard - 20 or self.highlightedCard + 5
         self.cards[self.highlightedCard].highlighted = true
