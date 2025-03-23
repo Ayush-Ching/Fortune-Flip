@@ -47,7 +47,7 @@ function TitleScreenState:render()
     love.graphics.setFont(gFonts['go3v2_medium'])
 
     TitleScreenState:renderOption(1, 'PLAY', VIRTUAL_HEIGHT/3 + 60)
-    TitleScreenState:renderOption(2, 'INSTRUCTIONS', VIRTUAL_HEIGHT/3 + 140)
+    TitleScreenState:renderOption(2, 'HOW TO PLAY', VIRTUAL_HEIGHT/3 + 140)
     TitleScreenState:renderOption(3, 'HIGH SCORES', VIRTUAL_HEIGHT/3 + 220)
     TitleScreenState:renderOption(4, 'CREDITS', VIRTUAL_HEIGHT/3 + 300)
 end
