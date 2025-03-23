@@ -31,10 +31,22 @@ function Card:render()
         love.graphics.setColor(ROYAL_BLUE)
         love.graphics.rectangle('fill', self.x + 10, self.y + 10, 80, 80)
         love.graphics.setColor(ROYAL_YELLOW)
-        -- love.graphics.setFont
+        love.graphics.setFont(gFonts['droid-bold_small'])
 
         if self.zero then
-            love.graphics.printf('0', self.x, self.y, 50, 'left')
+            love.graphics.printf('0', self.x + 12, self.y + 6, 50, 'left')
+        end
+
+        if self.one then
+            love.graphics.printf('1', self.x + 67, self.y + 6, 50, 'left')
+        end
+
+        if self.two then
+            love.graphics.printf('2', self.x + 12, self.y + 54, 50, 'left')
+        end
+
+        if self.three then
+            love.graphics.printf('3', self.x + 67, self.y + 54, 50, 'left')
         end
     else
         love.graphics.setColor(ROYAL_GREEN_transparent)
