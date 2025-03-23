@@ -160,6 +160,14 @@ function PlayState:render()
 
     PlayState:RenderUI(self.points, self.score, self.level)
 
+    love.graphics.setColor(0.8, 1, 1, 1)
+    love.graphics.rectangle('fill' , 20, 330, 600, 310)
+    love.graphics.setColor(DARK_BLUE)
+    love.graphics.setFont(gFonts['droid-bold_medium'])
+    love.graphics.printf('How to use the Memo', 20, 350, 600, 'center')
+    love.graphics.setFont(gFonts['droid-bold_small'])
+    love.graphics.printf('Press 0 to mark a card as 0\nPress 1 to mark a card as 1\nPress 2 to mark a card as 2\nPress 3 to mark a card as 3', 20, 450, 600, 'center')
+
     if self.begin then
         love.graphics.setColor(1, 1, 1, 1)
         love.graphics.rectangle('fill' , 0, VIRTUAL_HEIGHT/2 - 150, 2 * VIRTUAL_WIDTH, 300)
