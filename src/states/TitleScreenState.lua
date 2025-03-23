@@ -53,12 +53,12 @@ function TitleScreenState:render()
 end
 
 function TitleScreenState:renderOption(value, text, y)
-    love.graphics.setColor(ROYAL_RED_transparent)
+    love.graphics.setColor(ROYAL_RED)
     
     if  highlighted == value then
         love.graphics.setColor(ROYAL_YELLOW)
     end
     love.graphics.printf(text, 0, y, VIRTUAL_WIDTH, 'center')
     
-    love.graphics.setColor(ROYAL_RED_transparent)
+    love.graphics.setColor(ROYAL_RED)
 end
