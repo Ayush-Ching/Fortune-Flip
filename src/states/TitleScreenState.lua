@@ -22,7 +22,7 @@ function TitleScreenState:update(dt)
         })
     end
 
-    if love.keyboard.wasPressed('return') and highlighted == 2 then
+    if love.keyboard.wasPressed('return') and highlighted == 3 then
         gStateMachine:change('high-score', {
             highscores = getHighScores()
         })
