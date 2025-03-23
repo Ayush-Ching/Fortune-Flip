@@ -1,7 +1,7 @@
 CreditState = Class{__includes = BaseState}
 
 function CreditState:update(dt)
-    if love.keyboard.wasPressed('return') then
+    if love.keyboard.wasPressed('return') or love.keyboard.wasPressed('kpenter') then
         gStateMachine:change('title')
     end
 end
