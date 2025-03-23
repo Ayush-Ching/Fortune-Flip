@@ -22,10 +22,11 @@ end
 function Card:render()
     if self.highlighted then
         love.graphics.setColor(ROYAL_YELLOW)
+        love.graphics.rectangle('fill', self.x, self.y, 100, 100)
     else
         love.graphics.setColor(1, 1, 1, 1)
+        love.graphics.rectangle('fill', self.x + 5, self.y + 5, 90, 90)
     end
-    love.graphics.rectangle('fill', self.x + 5, self.y + 5, 90, 90)
 
     if self.hidden then
         love.graphics.setColor(ROYAL_BLUE)
