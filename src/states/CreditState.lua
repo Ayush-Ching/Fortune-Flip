@@ -26,6 +26,8 @@ function CreditState:render()
     CreditState:renderNames('P Uday Charan', 'PlayTester', 360)
     CreditState:renderNames('Bhavishya Lalwani', 'PlayTester', 410)
     CreditState:renderNames('Shubham Anand', 'PlayTester', 460)
+
+    love.graphics.printf('Press Enter to go back', 0, 650, VIRTUAL_WIDTH, 'center')
 end
 
 function CreditState:renderNames(name, work, y)
