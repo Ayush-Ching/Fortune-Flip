@@ -27,6 +27,9 @@ function CreditState:render()
     CreditState:renderNames('Bhavishya Lalwani', 'PlayTester', 410)
     CreditState:renderNames('Shubham Anand', 'PlayTester', 460)
 
+    love.graphics.printf('Thanks LÖVE2D', 0, 530, VIRTUAL_WIDTH, 'center')
+    love.graphics.printf('Thanks bfxr', 0, 580, VIRTUAL_WIDTH, 'center')
+
     love.graphics.printf('Press Enter to go back', 0, 650, VIRTUAL_WIDTH, 'center')
 end
 
