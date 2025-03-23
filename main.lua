@@ -28,6 +28,7 @@ function love.load()
     gStateMachine = StateMachine {
         ['title'] = function() return TitleScreenState() end,
         ['play'] = function() return PlayState() end,
+        ['high-score'] = function() return HighScoreState() end,
     }
     gStateMachine:change('title')
 
