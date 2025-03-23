@@ -38,7 +38,7 @@ function TitleScreenState:update(dt)
 end
 
 function TitleScreenState:render()
-    love.graphics.draw(love.graphics.newImage('sprites/background.png'))
+    love.graphics.draw(gTextures['background'])
 
     love.graphics.setColor(ROYAL_YELLOW, 1)
     love.graphics.setFont(gFonts['go3v2_huge'])

@@ -7,7 +7,7 @@ function CreditState:update(dt)
 end
 
 function CreditState:render()
-    love.graphics.draw(love.graphics.newImage('sprites/background.png'))
+    love.graphics.draw(gTextures['background'])
 
     love.graphics.setColor(ROYAL_YELLOW)
     love.graphics.setFont(gFonts['go3v2_large'])

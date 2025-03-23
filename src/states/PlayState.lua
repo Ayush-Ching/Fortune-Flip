@@ -152,7 +152,7 @@ function PlayState:update(dt)
 end
 
 function PlayState:render()
-    love.graphics.draw(love.graphics.newImage('sprites/background.png'))
+    love.graphics.draw(gTextures['background'])
 
     for k, card in pairs(table.slice(self.cards, 1, 35, 1)) do
         card:render()

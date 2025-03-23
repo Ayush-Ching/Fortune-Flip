@@ -28,6 +28,11 @@ function love.load()
         ['droid-bold_smol'] = love.graphics.newFont('fonts/DroidSerif-Bold.ttf', 20),
     }
 
+    gTextures = {
+        ['background'] = love.graphics.newImage('sprites/background.png'),
+        ['blue-card'] = love.graphics.newImage('sprites/blue_card.png'),
+    }
+
     gStateMachine = StateMachine {
         ['title'] = function() return TitleScreenState() end,
         ['play'] = function() return PlayState() end,
