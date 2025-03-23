@@ -17,14 +17,15 @@ function CreditState:render()
     love.graphics.setFont(gFonts['droid-bold_medium'])
     
     CreditState:renderNames('Ayush Singh', 'The Programmer', 150)
-
     
-    CreditState:renderNames('Agrima Verma', 'Background Artist', 200)
-    CreditState:renderNames('Anant Aggarwal', 'PlayTester', 250)
-    CreditState:renderNames('Ronit Butolia', 'PlayTester', 300)
-    CreditState:renderNames('P Uday Charan', 'PlayTester', 350)
-    CreditState:renderNames('Bhavishya Lalwani', 'PlayTester', 400)
-    CreditState:renderNames('Shubham Anand', 'PlayTester', 450)
+    love.graphics.setFont(gFonts['droid-bold_med-smol'])
+    
+    CreditState:renderNames('Agrima Verma', 'Background Artist', 210)
+    CreditState:renderNames('Anant Aggarwal', 'PlayTester', 260)
+    CreditState:renderNames('Ronit Butolia', 'PlayTester', 310)
+    CreditState:renderNames('P Uday Charan', 'PlayTester', 360)
+    CreditState:renderNames('Bhavishya Lalwani', 'PlayTester', 410)
+    CreditState:renderNames('Shubham Anand', 'PlayTester', 460)
 end
 
 function CreditState:renderNames(name, work, y)
