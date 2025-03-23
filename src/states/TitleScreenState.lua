@@ -18,7 +18,7 @@ function TitleScreenState:update(dt)
     if love.keyboard.wasPressed('return') and highlighted == 1 then
         gStateMachine:change('play', {
             level = 1,
-            score = 0
+            score = 0,
         })
     end
 

@@ -8,9 +8,14 @@ function PlayState:enter(params)
     
     self.highlightedCard = 1
     self.cards[self.highlightedCard].highlighted = true
-
+    
     self.score = params.score
     self.points = 0
+    
+    self.highScores = getHighScores()
+    self.newHighScore = false
+    self.newHighScoreIndex = nil
+    self.wrotehighScore = false
     
     self.pause = true
     self.begin = true
@@ -40,6 +45,28 @@ function PlayState:update(dt)
             card.hidden = false
         end
 
+        for i = 10, 1, -1 do
+            if self.score > self.highScores[i] then
+                self.newHighScore = true
+                self.newHighScoreIndex = i
+            end
+        end
+
+        if self.newHighScore and not wrotehighScore then
+            for i = 10, self.newHighScoreIndex + 1  , -1 do
+                self.highScores[i] = self.highScores[i-1]
+            end
+            self.highScores[self.newHighScoreIndex] = self.score
+            
+            local scoreStr = ''
+            for i = 1, 10, 1 do
+                scoreStr = scoreStr .. tostring(self.highScores[i]) .. '\n'
+            end
+
+            love.filesystem.write('high-scores.lst', scoreStr)
+            wrotehighScore = true
+        end
+
         if love.keyboard.wasPressed('return') then
             gStateMachine:change('title')
         else
@@ -55,7 +82,7 @@ function PlayState:update(dt)
         if love.keyboard.wasPressed('return') then
             gStateMachine:change('play', {
                 level = self.level + 1,
-                score = self.score
+                score = self.score,
             })
         else
             return
@@ -165,5 +192,4 @@ function PlayState:RenderUI(points, score, level)
     love.graphics.setColor(ROYAL_YELLOW)
     love.graphics.setFont(gFonts['droid-bold_large'])
     love.graphics.printf('Round ' .. tostring(level), 0, 10, VIRTUAL_WIDTH, 'center')
-
 end
