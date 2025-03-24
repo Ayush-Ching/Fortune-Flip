@@ -45,6 +45,11 @@ function love.load()
         ['menu-nav-2'] = love.audio.newSource('sounds/menu_nav_2.wav', 'static'),
         ['menu-select'] = love.audio.newSource('sounds/menu_select.wav', 'static'),
         ['play-nav'] = love.audio.newSource('sounds/play_nav.wav', 'static'),
+        ['play-select'] = love.audio.newSource('sounds/play_select.wav', 'static'),
+        ['play-select-2'] = love.audio.newSource('sounds/play_select_2.wav', 'static'),
+        ['play-select-0'] = love.audio.newSource('sounds/play_select_0.wav', 'static'),
+        ['game-over'] = love.audio.newSource('sounds/gameOver.wav', 'static'),
+        ['victory'] = love.audio.newSource('sounds/victory.wav', 'static'),
 
         ['menu-bgm'] = love.audio.newSource('sounds/menu_bgm.wav', 'static'),
         ['play-bgm'] = love.audio.newSource('sounds/play_bgm.wav', 'static'),

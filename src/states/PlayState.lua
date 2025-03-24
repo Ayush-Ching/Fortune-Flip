@@ -73,6 +73,8 @@ function PlayState:update(dt)
         end
 
         if love.keyboard.wasPressed('return') or love.keyboard.wasPressed('kpenter') then
+            gSounds['menu-select']:play()
+
             gStateMachine:change('title')
         else
             return
@@ -85,6 +87,8 @@ function PlayState:update(dt)
         end
 
         if love.keyboard.wasPressed('return') or love.keyboard.wasPressed('kpenter') then
+            gSounds['menu-select']:play()
+
             gStateMachine:change('play', {
                 level = self.level + 1,
                 score = self.score,
@@ -96,24 +100,36 @@ function PlayState:update(dt)
     end
 
     if love.keyboard.wasPressed('right') or love.keyboard.wasPressed('d') then
+        gSounds['play-nav']:stop()
+        gSounds['play-nav']:play()
+
         self.cards[self.highlightedCard].highlighted = false
         self.highlightedCard = self.highlightedCard % 5 == 0 and self.highlightedCard - 4 or self.highlightedCard + 1
         self.cards[self.highlightedCard].highlighted = true
     end
 
     if love.keyboard.wasPressed('left') or love.keyboard.wasPressed('a') then
+        gSounds['play-nav']:stop()
+        gSounds['play-nav']:play()
+
         self.cards[self.highlightedCard].highlighted = false
         self.highlightedCard = self.highlightedCard % 5 == 1 and self.highlightedCard + 4 or self.highlightedCard - 1
         self.cards[self.highlightedCard].highlighted = true
     end
 
     if love.keyboard.wasPressed('up') or love.keyboard.wasPressed('w') then
+        gSounds['play-nav']:stop()
+        gSounds['play-nav']:play()
+
         self.cards[self.highlightedCard].highlighted = false
         self.highlightedCard = self.highlightedCard <= 5 and self.highlightedCard + 20 or self.highlightedCard - 5
         self.cards[self.highlightedCard].highlighted = true
     end
 
     if love.keyboard.wasPressed('down') or love.keyboard.wasPressed('s') then
+        gSounds['play-nav']:stop()
+        gSounds['play-nav']:play()
+
         self.cards[self.highlightedCard].highlighted = false
         self.highlightedCard = self.highlightedCard >= 21 and self.highlightedCard - 20 or self.highlightedCard + 5
         self.cards[self.highlightedCard].highlighted = true
@@ -121,23 +137,31 @@ function PlayState:update(dt)
 
     if love.keyboard.wasPressed('return') or love.keyboard.wasPressed('space') or love.keyboard.wasPressed('kpenter') then
         local card = self.cards[self.highlightedCard]
+        gSounds['play-select']:stop()
+        gSounds['play-select-2']:stop()
 
-        
-        if card.value == 0 and card.hidden then
+        if not card.hidden then
+            gSounds['play-select-2']:play()
+        elseif card.value == 0 then
+            gSounds['play-select-0']:play()
             self.points = 0
             self.health = self.health - 1
             if self.health == 0 then
+                gSounds['game-over']:play()
                 self.gameOver = true
             end
         elseif self.points == 0 then
+            gSounds['play-select']:play()
             self.points = card.value
         else
+            gSounds['play-select']:play()
             self.points = self.points * card.value
         end
 
         card.hidden = false
 
         if self.points >= self.cards.totalValue then
+            gSounds['victory']:play()
             self.score = self.score + self.points
             self.victory = true
         end
