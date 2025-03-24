@@ -9,10 +9,20 @@ end
 
 function TitleScreenState:update(dt)
     if love.keyboard.wasPressed('up') then
+        if highlighted == 1 then
+            gSounds['menu-nav-2']:play()
+        else
+            gSounds['menu-nav']:play()
+        end
         highlighted = math.max(1, highlighted - 1)
     end
 
     if love.keyboard.wasPressed('down') then
+        if highlighted == 4 then
+            gSounds['menu-nav-2']:play()
+        else
+            gSounds['menu-nav']:play()
+        end
         highlighted = math.min(4, highlighted + 1)
     end
 
