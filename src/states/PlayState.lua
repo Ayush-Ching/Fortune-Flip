@@ -119,9 +119,8 @@ function PlayState:update(dt)
     if love.keyboard.wasPressed('return') or love.keyboard.wasPressed('space') or love.keyboard.wasPressed('kpenter') then
         local card = self.cards[self.highlightedCard]
 
-        card.hidden = false
-
-        if card.value == 0 then
+        
+        if card.value == 0 and card.hidden then
             self.points = 0
             self.health = self.health - 1
             if self.health == 0 then
@@ -132,6 +131,8 @@ function PlayState:update(dt)
         else
             self.points = self.points * card.value
         end
+
+        card.hidden = false
 
         if self.points >= self.cards.totalValue then
             self.score = self.score + self.points
