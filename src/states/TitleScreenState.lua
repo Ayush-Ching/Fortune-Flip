@@ -41,25 +41,29 @@ end
 function TitleScreenState:render()
     love.graphics.draw(gTextures['background'])
 
-    love.graphics.setColor(ROYAL_YELLOW, 1)
+    love.graphics.setColor(ROYAL_RED)
     love.graphics.setFont(gFonts['go3v2_huge'])
-    love.graphics.printf('Fortune-Flip', 0, VIRTUAL_HEIGHT/4 - 60, VIRTUAL_WIDTH, 'center')
+    love.graphics.printf('Fortune-Flip', 0, VIRTUAL_HEIGHT/4 - 110, VIRTUAL_WIDTH, 'center')
 
     love.graphics.setFont(gFonts['go3v2_medium'])
 
-    TitleScreenState:renderOption(1, 'PLAY', VIRTUAL_HEIGHT/3 + 60)
-    TitleScreenState:renderOption(2, 'HOW TO PLAY', VIRTUAL_HEIGHT/3 + 140)
-    TitleScreenState:renderOption(3, 'HIGH SCORES', VIRTUAL_HEIGHT/3 + 220)
-    TitleScreenState:renderOption(4, 'CREDITS', VIRTUAL_HEIGHT/3 + 300)
+    TitleScreenState:renderOption(1, 'PLAY', VIRTUAL_HEIGHT/3 + 30)
+    TitleScreenState:renderOption(2, 'HOW TO PLAY', VIRTUAL_HEIGHT/3 + 110)
+    TitleScreenState:renderOption(3, 'HIGH SCORES', VIRTUAL_HEIGHT/3 + 190)
+    TitleScreenState:renderOption(4, 'CREDITS', VIRTUAL_HEIGHT/3 + 270)
+
+    love.graphics.setFont(gFonts['droid-bold_small'])
+    love.graphics.setColor(ROYAL_RED)
+    love.graphics.printf('Press escape key to exit.', 0, VIRTUAL_HEIGHT - 40, VIRTUAL_WIDTH, 'right')
 end
 
 function TitleScreenState:renderOption(value, text, y)
-    love.graphics.setColor(ROYAL_RED)
+    love.graphics.setColor(ROYAL_YELLOW)
     
     if  highlighted == value then
-        love.graphics.setColor(ROYAL_YELLOW)
+        love.graphics.setColor(ROYAL_BLUE)
     end
     love.graphics.printf(text, 0, y, VIRTUAL_WIDTH, 'center')
     
-    love.graphics.setColor(ROYAL_RED)
+    love.graphics.setColor(ROYAL_YELLOW)
 end
