@@ -15,7 +15,7 @@ function HighScoreState:render()
 
     love.graphics.setColor(ROYAL_YELLOW)
     love.graphics.setFont(gFonts['go3v2_large'])
-    love.graphics.printf('HIGH SCORES', 0, 30, VIRTUAL_WIDTH, 'center')
+    love.graphics.printf('HIGH SCORES', 0, 20, VIRTUAL_WIDTH, 'center')
     
     love.graphics.setFont(gFonts['go3v2_med-smol'])
 
