@@ -3,7 +3,8 @@ TitleScreenState = Class{__includes = BaseState}
 local highlighted = 1
 
 function TitleScreenState:init()
-    
+    gSounds['play-bgm']:stop()
+    gSounds['menu-bgm']:play()
 end
 
 function TitleScreenState:update(dt)
