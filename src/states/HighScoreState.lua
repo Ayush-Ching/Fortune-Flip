@@ -6,6 +6,8 @@ end
 
 function HighScoreState:update(dt)
     if love.keyboard.wasPressed('return') or love.keyboard.wasPressed('kpenter') then
+        gSounds['menu-select']:stop()
+        gSounds['menu-select']:play()
         gStateMachine:change('title')
     end
     love.graphics.setBackgroundColor(ROYAL_RED)
