@@ -40,6 +40,13 @@ function love.load()
         ['credits-bg'] = love.graphics.newImage('sprites/credits_bg.png'),
     }
 
+    gSounds = {
+        
+
+        ['menu-bgm'] = love.audio.newSource('sounds/menu_bgm.wav', 'static'),
+        ['play-bgm'] = love.audio.newSource('sounds/play_bgm.wav', 'static'),
+    }
+
     gStateMachine = StateMachine {
         ['title'] = function() return TitleScreenState() end,
         ['play'] = function() return PlayState() end,
