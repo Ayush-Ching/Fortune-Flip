@@ -9,6 +9,8 @@ ROYAL_RED_transparent = { 205/255, 7/255, 30/255, 0.69 }
 
 ROYAL_YELLOW = { 250/255, 218/255, 94/255, 1 }
 
+ORANGE = { 255/255, 157/255, 61/255, 1}
+
 ROYAL_GREEN = { 19/255, 98/255, 7/255, 1 }
 ROYAL_GREEN_transparent = { 19/255, 98/255, 7/255, 0.69 }
 
