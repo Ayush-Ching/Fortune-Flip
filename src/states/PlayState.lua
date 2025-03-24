@@ -158,7 +158,7 @@ function PlayState:update(dt)
 end
 
 function PlayState:render()
-    love.graphics.draw(gTextures['background'])
+    love.graphics.draw(gTextures['play-bg'], 0, 0, 0, VIRTUAL_WIDTH/gTextures['play-bg']:getWidth(), VIRTUAL_HEIGHT/gTextures['play-bg']:getHeight())
 
     for k, card in pairs(table.slice(self.cards, 1, 35, 1)) do
         card:render()
@@ -221,10 +221,11 @@ function PlayState:RenderUI(points, score, level, health)
     love.graphics.printf('Points : ' .. tostring(points), 30, 125, 580, 'center')
     love.graphics.printf('Total Coins : ' .. tostring(score), 30, 225, 580, 'center')
 
-    love.graphics.setColor(ROYAL_YELLOW)
+    love.graphics.setColor(DARK_BLUE)
     love.graphics.setFont(gFonts['droid-bold_large'])
     love.graphics.printf('Round ' .. tostring(level), 0, 10, VIRTUAL_WIDTH, 'center')
 
+    love.graphics.setColor(1, 1, 1, 1)
     for i = 1, 3, 1 do
         love.graphics.draw(gTextures['heart-empty'], VIRTUAL_WIDTH - (i*70) - 20, 20)
     end

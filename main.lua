@@ -35,6 +35,7 @@ function love.load()
         ['red-card'] = love.graphics.newImage('sprites/red_card.png'),
         ['heart-empty'] = love.graphics.newImage('sprites/heart_empty.png'),
         ['heart-filled'] = love.graphics.newImage('sprites/heart_filled.png'),
+        ['play-bg'] = love.graphics.newImage('sprites/play_bg.png'),
     }
 
     gStateMachine = StateMachine {
