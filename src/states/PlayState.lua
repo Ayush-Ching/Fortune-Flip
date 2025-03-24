@@ -144,10 +144,10 @@ function PlayState:update(dt)
             gSounds['play-select-2']:play()
         elseif card.value == 0 then
             gSounds['play-select-0']:play()
-            self.points = 0
             self.health = self.health - 1
             if self.health == 0 then
                 gSounds['game-over']:play()
+                self.points = 0
                 self.gameOver = true
             end
         elseif self.points == 0 then
