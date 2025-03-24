@@ -47,6 +47,9 @@ function love.load()
         ['play-bgm'] = love.audio.newSource('sounds/play_bgm.wav', 'static'),
     }
 
+    gSounds['menu-bgm']:setLooping(true)
+    gSounds['play-bgm']:setLooping(true)
+
     gStateMachine = StateMachine {
         ['title'] = function() return TitleScreenState() end,
         ['play'] = function() return PlayState() end,
