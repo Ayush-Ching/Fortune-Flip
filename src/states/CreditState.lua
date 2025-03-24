@@ -4,11 +4,11 @@ function CreditState:update(dt)
     if love.keyboard.wasPressed('return') or love.keyboard.wasPressed('kpenter') then
         gStateMachine:change('title')
     end
-
-    love.graphics.setBackgroundColor(ROYAL_RED)
 end
 
 function CreditState:render()
+    love.graphics.draw(gTextures['credits-bg'], 0, 0, 0,  VIRTUAL_WIDTH/gTextures['play-bg']:getWidth(), VIRTUAL_HEIGHT/gTextures['play-bg']:getHeight())
+
     love.graphics.setColor(ROYAL_YELLOW)
     love.graphics.setFont(gFonts['go3v2_large'])
     love.graphics.printf('Credits', 0, 20, VIRTUAL_WIDTH, 'center')

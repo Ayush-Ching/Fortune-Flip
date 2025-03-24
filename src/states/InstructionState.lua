@@ -4,11 +4,11 @@ function InstructionState:update(dt)
     if love.keyboard.wasPressed('return') or love.keyboard.wasPressed('kpenter') then
         gStateMachine:change('title')
     end
-
-    love.graphics.setBackgroundColor(ROYAL_BLUE)
 end
 
 function InstructionState:render()
+    love.graphics.draw(gTextures['instructions-bg'], 0, 0, 0,  VIRTUAL_WIDTH/gTextures['play-bg']:getWidth(), VIRTUAL_HEIGHT/gTextures['play-bg']:getHeight())
+
     love.graphics.setColor(ROYAL_YELLOW)
     love.graphics.setFont(gFonts['go3v2_large'])
     love.graphics.printf('HOW TO PLAY', 0, 20, VIRTUAL_WIDTH, 'center')

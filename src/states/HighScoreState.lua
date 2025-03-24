@@ -12,6 +12,7 @@ function HighScoreState:update(dt)
 end
 
 function HighScoreState:render()
+    love.graphics.draw(gTextures['credits-bg'], 0, 0, 0,  VIRTUAL_WIDTH/gTextures['play-bg']:getWidth(), VIRTUAL_HEIGHT/gTextures['play-bg']:getHeight())
 
     love.graphics.setColor(ROYAL_YELLOW)
     love.graphics.setFont(gFonts['go3v2_large'])
