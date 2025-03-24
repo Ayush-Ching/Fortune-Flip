@@ -23,6 +23,9 @@ function PlayState:enter(params)
     self.begin = true
     self.gameOver = false
     self.victory = false
+
+    gSounds['menu-bgm']:stop()
+    gSounds['play-bgm']:play()
 end
 
 function PlayState:update(dt)
