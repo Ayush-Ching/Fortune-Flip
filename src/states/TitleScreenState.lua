@@ -82,6 +82,7 @@ function TitleScreenState:render()
     love.graphics.setFont(gFonts['droid-bold_small'])
     love.graphics.setColor(ROYAL_RED)
     love.graphics.printf('Press escape key to exit.', 0, VIRTUAL_HEIGHT - 40, VIRTUAL_WIDTH, 'right')
+    love.graphics.printf('Use arrow keys to navigate.', 0, VIRTUAL_HEIGHT - 40, VIRTUAL_WIDTH, 'left')
 end
 
 function TitleScreenState:renderOption(value, text, y)
